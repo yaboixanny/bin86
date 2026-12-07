@@ -50,10 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('#hero-text-btn').forEach((link) => {
         const update = () => {
             link.href = mobileQuery.matches ? 'sms:6042591386' : 'tel:' + callNumber();
-            link.textContent = mobileQuery.matches ? 'Send Text Instead' : 'Call';
+            link.innerHTML = mobileQuery.matches ? 'Send Text Instead' : phoneIcon + ' ' + (window.bin86PhoneSwap?.[0] || '(604) 259-1386');
         };
         update();
         mobileQuery.addEventListener('change', update);
+        link.addEventListener('click', () => { if (!mobileQuery.matches) trackCall(); });
     });
 
     document.querySelectorAll('.floating-cta-v2').forEach((link) => {
