@@ -190,20 +190,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     document.querySelectorAll('#lead-form, #hero-lead-form').forEach((form) => {
-        const loadOptions = form.querySelectorAll('input[name="load_size"]');
-        if (loadOptions.length) {
+        const loadSelect = form.querySelector('select[name="load_size"]');
+        if (loadSelect) {
             const params = new URLSearchParams(window.location.search);
             const defaultLoad = params.has('load') ? params.get('load') : form.dataset.defaultLoad;
-            loadOptions.forEach((option) => {
-                option.checked = option.value === defaultLoad;
-                let wasChecked = false;
-                option.closest('label').addEventListener('pointerdown', () => { wasChecked = option.checked; });
-                option.addEventListener('keydown', (event) => { if (event.key === ' ') wasChecked = option.checked; });
-                option.addEventListener('click', () => {
-                    if (wasChecked) { option.checked = false; option.dispatchEvent(new Event('change', { bubbles: true })); }
-                    wasChecked = false;
-                });
-            });
+            loadSelect.value = [...loadSelect.options].some((option) => option.value === defaultLoad) ? defaultLoad : '';
         }
         const submitButton = form.querySelector('button[type="submit"]');
         submitButton.querySelector('span').textContent = 'Get My Price';
