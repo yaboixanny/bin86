@@ -1578,6 +1578,18 @@ footer {
     transition: all 0.3s ease;
 }
 
+.load-size-field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.load-size-field legend { color: var(--primary); font-weight: 700; font-size: 0.95rem; margin: 0 0 8px 4px; }
+.load-size-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.load-size-option { position: relative; cursor: pointer; min-width: 0; }
+.premium-form .load-size-option input { position: absolute; width: 1px; height: 1px; opacity: 0; padding: 0; }
+.load-size-option span { display: flex; flex-direction: column; gap: 4px; min-height: 84px; height: 100%; padding: 12px; border: 2px solid #e2e8f0; border-radius: 16px; background: #f8fafc; color: var(--primary); }
+.load-size-option strong { font-size: 0.9rem; line-height: 1.2; }
+.load-size-option small { font-size: 0.75rem; line-height: 1.3; color: var(--text-light); }
+.load-size-option input:checked + span { border-color: var(--accent); background: #effbe8; }
+.load-size-option input:focus-visible + span { outline: 3px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 379px) { .load-size-grid { grid-template-columns: 1fr; } }
+
 .premium-form textarea {
     padding-left: 20px;
     resize: none;
